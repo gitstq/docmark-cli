@@ -1,0 +1,98 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docmark-cli"
+version = "1.0.0"
+description = "🚀 A powerful CLI tool for converting documents to Markdown with batch processing, custom templates, and multi-format support"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+authors = [
+    {name = "SOLO Agent", email = "solo-agent@example.com"}
+]
+keywords = ["markdown", "document", "converter", "cli", "pdf", "docx", "html"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Text Processing :: Markup :: Markdown",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "click>=8.1.0",
+    "rich>=13.0.0",
+    "python-docx>=1.0.0",
+    "openpyxl>=3.1.0",
+    "beautifulsoup4>=4.12.0",
+    "html2text>=2020.1.16",
+    "toml>=0.10.2",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "mypy>=1.0.0",
+]
+pdf = [
+    "pypdf>=3.0.0",
+    "pdfplumber>=0.10.0",
+]
+ocr = [
+    "pytesseract>=0.3.10",
+    "Pillow>=10.0.0",
+]
+pptx = [
+    "python-pptx>=0.6.21",
+]
+all = [
+    "docmark-cli[pdf,ocr,pptx]",
+]
+
+[project.scripts]
+docmark = "docmark.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/gitstq/docmark-cli"
+Documentation = "https://github.com/gitstq/docmark-cli#readme"
+Repository = "https://github.com/gitstq/docmark-cli"
+Issues = "https://github.com/gitstq/docmark-cli/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+docmark = ["templates/*.md", "py.typed"]
+
+[tool.black]
+line-length = 100
+target-version = ["py38", "py39", "py310", "py311", "py312"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v --cov=docmark --cov-report=term-missing"
